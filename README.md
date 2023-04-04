@@ -17,7 +17,7 @@ Revit二次开发项目常用公共方法库
 
 **工程师：**
 
-1. 将ZBIMUtils.dll和待测强条对应的dll文件（如）放在同一目录下；
+1. 将Deployment/ZBIMUtils.dll和待测强条对应的dll文件（如）放在同一目录下；
 2. 在 Revit2018 -> 附加模块 -> 外部工具 中进行加载。
 
 **开发者：**
@@ -26,7 +26,7 @@ Revit二次开发项目常用公共方法库
 
    ![](.\Images\1-添加引用.jpg)
 
-2. 在引用管理器-浏览中选中并勾选ZBIMUtils.dll；
+2. 在引用管理器-浏览中选择路径./Deployment，选中并勾选ZBIMUtils.dll；
 
    ![](.\Images\2-引用管理器.jpg)
 
@@ -36,13 +36,13 @@ Revit二次开发项目常用公共方法库
    using ZBIMUtils;
    ```
 
-4. 根据**函数清单（见下方）**，选择需要的公共方法进行调用。
+4. 根据**函数清单（见下方）**，选择需要的公共方法进行调用；
 
    ```C#
    double height_m = Utils.FootToMeter(height_ft)
    ```
 
-   
+5. 注：**ZBIMUtils.dll和ZBIMUtils.xml需要放在同一目录下**。
 
 ## 函数清单
 
