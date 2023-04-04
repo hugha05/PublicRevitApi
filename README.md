@@ -7,9 +7,9 @@ Revit二次开发项目常用公共方法库
 
 ## 要求
 
-C# >= **6.0**
-.NET Framework == **4.5.2**
-RevitAPI == **2018**
+- C# >= **6.0**
+- .NET Framework == **4.5.2**
+- RevitAPI == **2018**
 
 
 
