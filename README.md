@@ -1,37 +1,129 @@
-# ZBIM
+# ZBIMUtils
 
-#### 介绍
-Revit二次开发项目
-
-#### 软件架构
-软件架构说明
+## 简介
+Revit二次开发项目常用公共方法库
 
 
-#### 安装教程
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 要求
 
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+C# >= **6.0**
+.NET Framework == **4.5.2**
+RevitAPI == **2018**
 
 
-#### 特技
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## 使用说明
+
+**工程师：**
+
+1. 将ZBIMUtils.dll和待测强条对应的dll文件（如）放在同一目录下；
+2. 在 Revit2018 -> 附加模块 -> 外部工具 中进行加载。
+
+**开发者：**
+
+1. 在VS项目-引用中右键 -> 添加引用；
+
+   ![](D:\Files\BaiduSyncdisk\0.项目相关\Revit二次开发\ZBIMUtilsGit\Images\1-添加引用.jpg)
+
+2. 在引用管理器-浏览中选中并勾选ZBIMUtils.dll；
+
+   ![](D:\Files\BaiduSyncdisk\0.项目相关\Revit二次开发\ZBIMUtilsGit\Images\2-引用管理器.jpg)
+
+3. 在名称空间中添加ZBIMUtils；
+
+   ```C#
+   using ZBIMUtils;
+   ```
+
+4. 根据**函数清单（见下方）**，选择需要的公共方法进行调用。
+
+   ```C#
+   double height_m = Utils.FootToMeter(height_ft)
+   ```
+
+   
+
+## 函数清单
+
+### 单位换算相关
+
+| 函数名                 | 简介                          | 备注 |
+| ---------------------- | ----------------------------- | ---- |
+| FootToMeter            | 单位换算：英尺(ft) => 米(m)   |      |
+| MeterToFoot            | 单位换算：米(m) => 英尺(ft)   |      |
+| SquareFootToSquarMeter | 平方英尺(ft^2) => 平方米(m^2) |      |
+| SquareMeterToSquarFoot | 平方米(m^2) => 平方英尺(ft^2) |      |
+| CubicFootToCubicMeter  | 立方英尺(ft^3) => 立方米(m^3) |      |
+| CubicMeterToCubicFoot  | 立方米(m^3) => 立方英尺(ft^3) |      |
+
+
+
+### 建筑高度、标高相关
+
+| 函数名                   | 简介                           | 备注 |
+| ------------------------ | ------------------------------ | ---- |
+| GetBuildingBoundingBoxUV | 获取建筑的楼号和对应的边界框   |      |
+| GetBuildingHeight        | 获取建筑的楼号和对应的高度     |      |
+| GetBasementHeight        | 获取地下室的高度               |      |
+| GetNumFromLevelName      | 通过标高命名获取其相关联的楼号 |      |
+| GetBuildingLevels        | 获取建筑的楼号和对应的标高     |      |
+
+
+
+### 门窗相关
+
+| 函数名                    | 简介                         | 备注 |
+| ------------------------- | ---------------------------- | ---- |
+| GetWindowsInRoom          | 获取房间内所有的窗户         |      |
+| GetDoorsInRoom            | 获取房间内所有的门           |      |
+| IsRequiredDoorsFireRating | 判断门的防火等级是否符合要求 |      |
+| IsExternalDoor            | 判断门的一侧是否朝向室外     |      |
+| IsExternalWindow          | 判断窗户是否为外窗           |      |
+| IsOpenableWindow          | 判断窗户是否为可开启窗       |      |
+
+
+
+### 房间相关
+
+| 函数名                  | 简介                         | 备注 |
+| ----------------------- | ---------------------------- | ---- |
+| GetRoomIntersectElement | 获取房间内的所有元素         |      |
+| IsEnclosedBalcony       | 判断阳台是否为封闭式         |      |
+| GetRoomNetHeight        | 计算房间的净高               |      |
+| GetSmokeExhaustArea     | 计算房间内的有效排烟面积之和 |      |
+| GetSmokeControlArea     | 计算房间内的防烟面积之和     |      |
+| GetRoomNeighbours       | 查找相邻房间                 |      |
+
+
+
+### 其他
+
+| 函数名              | 简介                  | 备注                     |
+| ------------------- | --------------------- | ------------------------ |
+| SwitchTo2D          | 切换到二维视图        |                          |
+| SwitchBack          | 切换回原焦点视图      | 需要与SwitchTo2D组合使用 |
+| PrintLog            | 打印log文件到指定目录 |                          |
+| ScaleBoundingBoxXYZ | 缩放三维边界框        |                          |
+
+
+
+## 更新日志
+
+v230403: 
+
+1. 初试版本。
+
+v230403_1: 
+
+1. 增加函数注释 (xml需要和.dll需要放在同一目录下)；
+
+2. GetRoomIntersectsElement增加优化项searchRange。
+
+v230403_2: 
+
+1. 增加了视图转换SwitchTo2D、SwitchBack。
+
+v230404 (上线gitee):
+
+1. 增加了IsEnclosedBalcony、IsExternalDoor、GetNumFromLevelName、GetBuildingLevels、GetRoomNeighbours、SquareFootToSquarMeter、SquareMeterToSquarFoot、CubicFootToCubicMeter、CubicMeterToCubicFoot。

@@ -23,6 +23,34 @@
             <param name="m"></param>
             <returns></returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.SquareFootToSquarMeter(System.Double)">
+            <summary>
+            单位换算：平方英尺(ft^2) => 平方米(m^2)
+            </summary>
+            <param name="ft2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.SquareMeterToSquarFoot(System.Double)">
+            <summary>
+            单位换算：平方米(m^2) => 平方英尺(ft^2)
+            </summary>
+            <param name="m2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.CubicFootToCubicMeter(System.Double)">
+            <summary>
+            单位换算：立方英尺(ft^3) => 立方米(m^3)
+            </summary>
+            <param name="ft3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.CubicMeterToCubicFoot(System.Double)">
+            <summary>
+            单位换算：立方米(m^3) => 立方英尺(ft^3)
+            </summary>
+            <param name="m3"></param>
+            <returns></returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.GetBuildingBoundingBoxUV(Autodesk.Revit.DB.Document,Autodesk.Revit.UI.UIDocument,System.Double,System.Boolean)">
             <summary>
             获取建筑的楼号和对应的边界框信息。
@@ -67,7 +95,8 @@
         </member>
         <member name="M:ZBIMUtils.Utils.GetBuildingLevels(System.Collections.Generic.List{System.String},Autodesk.Revit.DB.Document)">
             <summary>
-            获取建筑的楼号和对应的标高（地上部分的标高）
+            获取建筑的楼号和对应的标高（地上部分的标高）。
+            buildingNums为包含楼号的列表，如["1", "2"]。
             </summary>
             <param name="buildingNums"></param>
             <param name="doc"></param>
