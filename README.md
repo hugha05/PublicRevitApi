@@ -24,11 +24,11 @@ Revit二次开发项目常用公共方法库
 
 1. 在VS项目-引用中右键 -> 添加引用；
 
-   ![](D:\Files\BaiduSyncdisk\0.项目相关\Revit二次开发\ZBIMUtilsGit\Images\1-添加引用.jpg)
+   ![](.\Images\1-添加引用.jpg)
 
 2. 在引用管理器-浏览中选中并勾选ZBIMUtils.dll；
 
-   ![](D:\Files\BaiduSyncdisk\0.项目相关\Revit二次开发\ZBIMUtilsGit\Images\2-引用管理器.jpg)
+   ![](.\Images\2-引用管理器.jpg)
 
 3. 在名称空间中添加ZBIMUtils；
 
