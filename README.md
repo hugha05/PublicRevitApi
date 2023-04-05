@@ -137,7 +137,8 @@ Dictionary<string, <ElementId, List<ElementId>>> GetElemIdDict(
     Dictionary<string, List<Level>> buildingLev)
 {
 	// elemIdDict通过楼号<string>和楼层ID<ElementId>检索指定位置的元素ID
-	var elemIdDict = new Dictionary<string, Dictionary<ElementId, List<ElementId>>>();
+	var elemIdDict 
+        = new Dictionary<string, Dictionary<ElementId, List<ElementId>>>();
     
     /* 
      * 同上，
