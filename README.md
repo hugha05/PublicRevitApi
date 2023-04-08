@@ -62,6 +62,16 @@ Revit二次开发项目常用公共方法库
 
 
 
+### 字符串操作相关
+
+| 函数名           | 简介                 | 备注 |
+| ---------------- | -------------------- | ---- |
+| StartSubString   | (截头)截取字符串     |      |
+| SubBetweenString | (截中)截取字符串     |      |
+| LastSubEndString | 反向截末——截取字符串 |      |
+
+
+
 ### 建筑高度、标高相关
 
 | 函数名                   | 简介                           | 备注 |
@@ -179,29 +189,46 @@ foreach(var num in roomDict.Keys)
 
 
 
-### 其他
+### 管道相关
 
-| 函数名              | 简介                  | 备注                     |
-| ------------------- | --------------------- | ------------------------ |
-| SwitchTo2D          | 切换到二维视图        |                          |
-| SwitchBack          | 切换回原焦点视图      | 需要与SwitchTo2D组合使用 |
-| PrintLog            | 打印log文件到指定目录 |                          |
-| ScaleBoundingBoxXYZ | 缩放三维边界框        |                          |
+| 函数名            | 简介             | 备注 |
+| ----------------- | ---------------- | ---- |
+| GetPipesBySysName | 按系统名过滤管道 |      |
+
+
+
+### 视图切换相关
+
+| 函数名           | 简介           | 备注 |
+| ---------------- | -------------- | ---- |
+| SwitchTo2D       | 切换到二维视图 |      |
+| SwitchTo3D       | 切换到三维视图 |      |
+| CloseCurrentView | 关闭当前视图   |      |
 
 #### 视图转换使用范例：
 
 ```C#
 View preView = null;
 bool switched = false;
-Utils.SwitchTo2D(doc, uiDoc, ref preView, ref switched);
+Utils.SwitchTo2D(doc, uiDoc, ref preView, ref switched, viewName:"1F");
 
 /* 
  * Write your code here. 
  * ......
  */
 
-Utils.SwitchBack(uiDoc, preView, switched);
+// 关闭当前视图，即切换回原视图
+Utils.CloseCurrentView(uiDoc);
 ```
+
+
+
+### 其他
+
+| 函数名              | 简介                  | 备注 |
+| ------------------- | --------------------- | ---- |
+| PrintLog            | 打印log文件到指定目录 |      |
+| ScaleBoundingBoxXYZ | 缩放三维边界框        |      |
 
 #### 打印log使用范例：
 
@@ -237,3 +264,11 @@ v230403_2:
 v230404 (上线gitee):
 
 1. 增加了IsEnclosedBalcony、IsExternalDoor、GetNumFromLevelName、GetBuildingLevels、GetRoomNeighbours、SquareFootToSquarMeter、SquareMeterToSquarFoot、CubicFootToCubicMeter、CubicMeterToCubicFoot。
+
+v230408:
+
+1. GetBuildingHeight修改：机房屋面和屋面使用结构标高、女儿墙使用建筑标高；增加了函数注释，列举了返回值为-1的异常情况；
+2. 增加了InBuilding，用于判断元素是否在指定建筑内；
+3. 更改了SwitchTo2D，现已支持切换到指定名称的二维视图；增加了SwitchTo3D、CloseCurrentView；删除了SwitchBack；
+4. 增加了GetPipesBySysName，用于通过管道系统简称过滤管道；
+5. 增加了字符串操作StartSubString、SubBetweenString、LastSubEndString 。

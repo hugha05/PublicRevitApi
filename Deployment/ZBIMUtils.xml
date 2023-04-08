@@ -63,6 +63,25 @@
             <param name="matchAll"></param>
             <returns></returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.InBuilding(Autodesk.Revit.DB.Element,System.String,System.Collections.Generic.Dictionary{System.String,Autodesk.Revit.DB.BoundingBoxUV},Autodesk.Revit.DB.Document,System.Int32@)">
+            <summary>
+            判断元素elem是否在指定建筑中。
+            即判断elem是否在BBoxUV范围内。
+            </summary>
+            <param name="elem"></param>
+            <param name="buildingNum"></param>
+            <param name="buildingBbox"></param>
+            <param name="doc"></param>
+            <param name="errorCode"></param>
+            <returns>
+            在建筑内，返回true；
+            不在建筑内，返回false。
+            errorCode用于返回异常代码，其中：
+            -1表示elem的BBox为空；
+            -2表示楼号buildingNum不存在；
+            0表示正常。
+            </returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.GetBuildingHeight(Autodesk.Revit.DB.Document,Autodesk.Revit.UI.UIDocument,System.Collections.Generic.Dictionary{System.String,Autodesk.Revit.DB.BoundingBoxUV})">
             <summary>
             获取建筑的楼号和对应的高度。
@@ -72,7 +91,8 @@
             <param name="uiDoc"></param>
             <param name="buildingBbox"></param>
             <returns>
-            返回值范围为英尺ft
+            返回值单位为英尺ft。
+            当室外地坪和女儿墙找不到或不唯一、机房屋面和屋面不唯一时，楼高记为-1。
             </returns>
         </member>
         <member name="M:ZBIMUtils.Utils.GetBasementHeight(Autodesk.Revit.DB.Document)">
@@ -236,6 +256,100 @@
             若为可开启窗，则返回true
             </returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.GetPipesBySysName(System.Collections.Generic.List{System.String},Autodesk.Revit.DB.Document)">
+            <summary>
+            按系统名过滤管道。
+            通过typeAbbList传入需要的管道系统简称。
+            </summary>
+            <param name="typeAbbList"></param>
+            <param name="doc"></param>
+            <returns>
+            返回包含所有符合条件的管道的列表。
+            </returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.StartSubString(System.String,System.Int32,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            (截头)截取字符串，从指定位置startIdx开始，出现"结束字符"位置之间的字符串，是否包含开始字符,是否忽略大小写
+            str:待截取字符串
+            startIdx:开始截取的字符的下标（如果你想从头开始截取的话，startIdx应该为0）
+            endStr:结束截取的字符
+            isContains:（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endStr”
+            isIgnoreCase:（默认为true忽略）结束截取的字符是否忽略大小写
+            返回:结束截取后的字符串
+            </summary>
+            <param name="str">待截取字符串</param>
+            <param name="startIdx">开始截取的字符的下标（如果你想从头开始截取的话，startIdx应该为0）</param>
+            <param name="endStr">结束截取的字符</param>
+            <param name="isContains">（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endStr”</param>
+            <param name="isIgnoreCase">（默认为true忽略）结束截取的字符是否忽略大小写</param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.SubBetweenString(System.String,System.String,System.String,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            (截中)截取字符串，根据开始字符,结束字符,是否包含开始字符,结束字符(默认为不包括),大小写是否敏感（从0位置开始）
+            str:待截取字符串
+            startStr:开始截取的字符
+            endstr:结束截取的字符
+            isContainsStartStr:（默认为false不包含）是否包含开始截取的那个字符，即是否包含“startStr”
+            isContainsEndStr:（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endstr”
+            isIgnoreCase:（默认为true忽略）结束截取的字符是否忽略大小写
+            返回:结束截取后的字符串
+            </summary>
+            <param name="str">待截取字符串</param>
+            <param name="startStr">开始截取的字符</param>
+            <param name="endstr">结束截取的字符</param>
+            <param name="isContainsStartStr">（默认为false不包含）是否包含开始截取的那个字符，即是否包含“startStr”</param>
+            <param name="isContainsEndStr">（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endstr”</param>
+            <param name="isIgnoreCase">（默认为true忽略）结束截取的字符是否忽略大小写</param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.LastSubEndString(System.String,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            反向截末——截取字符串，根据开始字符，从右往左开始搜索位置，是否忽略大小写，是否包含开始字符
+            str:待截取字符串
+            endstr:结束截取的字符
+            isContains:（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endStr”
+            isIgnoreCase:（默认为true忽略）结束截取的字符是否忽略大小写
+            返回:结束截取后的字符串
+            </summary>
+            <param name="str">待截取字符串</param>
+            <param name="endStr">结束截取的字符</param>
+            <param name="isContains">（默认为false不包含）是否包含结束截取的那个字符，即是否包含“endStr”</param>
+            <param name="isIgnoreCase">（默认为true忽略）结束截取的字符是否忽略大小写</param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.SwitchTo2D(Autodesk.Revit.DB.Document,Autodesk.Revit.UI.UIDocument,Autodesk.Revit.DB.View@,System.Boolean@,System.String)">
+            <summary>
+            切换到二维视图。
+            viewName用于限定目标视图名称，例如"1F"表示名称中包含"1F"的视图；
+            preView记录原焦点视图；
+            switched记录是否切换成功。
+            </summary>
+            <param name="doc"></param>
+            <param name="uiDoc"></param>
+            <param name="viewName"></param>
+            <param name="preView"></param>
+            <param name="switched"></param>
+        </member>
+        <member name="M:ZBIMUtils.Utils.SwitchTo3D(Autodesk.Revit.DB.Document,Autodesk.Revit.UI.UIDocument,Autodesk.Revit.DB.View@,System.Boolean@,System.String)">
+            <summary>
+            切换到三维视图。
+            viewName用于限定目标视图名称，例如"1F"表示名称中包含"1F"的视图；
+            preView记录原焦点视图；
+            switched记录是否切换成功。
+            </summary>
+            <param name="doc"></param>
+            <param name="uiDoc"></param>
+            <param name="viewName"></param>
+            <param name="preView"></param>
+            <param name="switched"></param>
+        </member>
+        <member name="M:ZBIMUtils.Utils.CloseCurrentView(Autodesk.Revit.UI.UIDocument)">
+            <summary>
+            关闭当前视图
+            </summary>
+            <param name="uiDoc"></param>
+        </member>
         <member name="M:ZBIMUtils.Utils.PrintLog(System.String,System.String,Autodesk.Revit.DB.Document,System.String)">
             <summary>
             将log文件输出至指定目录下。
@@ -264,25 +378,6 @@
             <param name="box"></param>
             <param name="scaleFactor"></param>
             <returns></returns>
-        </member>
-        <member name="M:ZBIMUtils.Utils.SwitchTo2D(Autodesk.Revit.DB.Document,Autodesk.Revit.UI.UIDocument,Autodesk.Revit.DB.View@,System.Boolean@)">
-            <summary>
-            切换到二维视图。
-            preView记录原焦点视图；
-            switched记录是否切换成功。
-            </summary>
-            <param name="doc"></param>
-            <param name="uiDoc"></param>
-            <param name="preView"></param>
-            <param name="switched"></param>
-        </member>
-        <member name="M:ZBIMUtils.Utils.SwitchBack(Autodesk.Revit.UI.UIDocument,Autodesk.Revit.DB.View,System.Boolean)">
-            <summary>
-            切换回原焦点视图。(需要与SwitchTo2D组合使用)
-            </summary>
-            <param name="uiDoc"></param>
-            <param name="preView"></param>
-            <param name="switched"></param>
         </member>
     </members>
 </doc>
