@@ -277,7 +277,7 @@ v230408:
 
 v230417:
 
-	1. GetRoomIntersectsElement增加缩放因子scaleFactor；
-	1. 增加立管判断IsVerticalPipe；
-	1. 增加获取室外地坪GetOutdoorTerrace；
-	1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
+1. GetRoomIntersectsElement增加缩放因子scaleFactor；
+1. 增加立管判断IsVerticalPipe；
+1. 增加获取室外地坪GetOutdoorTerrace；
+1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
