@@ -23,14 +23,14 @@
             <param name="m"></param>
             <returns></returns>
         </member>
-        <member name="M:ZBIMUtils.Utils.SquareFootToSquarMeter(System.Double)">
+        <member name="M:ZBIMUtils.Utils.SquareFootToSquareMeter(System.Double)">
             <summary>
             单位换算：平方英尺(ft^2) => 平方米(m^2)
             </summary>
             <param name="ft2"></param>
             <returns></returns>
         </member>
-        <member name="M:ZBIMUtils.Utils.SquareMeterToSquarFoot(System.Double)">
+        <member name="M:ZBIMUtils.Utils.SquareMeterToSquareFoot(System.Double)">
             <summary>
             单位换算：平方米(m^2) => 平方英尺(ft^2)
             </summary>
@@ -119,6 +119,13 @@
             buildingNums为包含楼号的列表，如["1", "2"]。
             </summary>
             <param name="buildingNums"></param>
+            <param name="doc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.GetOutdoorTerrace(Autodesk.Revit.DB.Document)">
+            <summary>
+            获取室外地坪
+            </summary>
             <param name="doc"></param>
             <returns></returns>
         </member>
@@ -265,6 +272,17 @@
             <param name="doc"></param>
             <returns>
             返回包含所有符合条件的管道的列表。
+            </returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.IsVerticalPipe(Autodesk.Revit.DB.Element)">
+            <summary>
+            判断是否为立管
+            </summary>
+            <param name="pipe"></param>
+            <param name="locIsNull"></param>
+            <returns>
+            ture为立管，false为横管。
+            若管道的Location属性为空或不能转换为LocationCurve，将会抛出异常。
             </returns>
         </member>
         <member name="M:ZBIMUtils.Utils.StartSubString(System.String,System.Int32,System.String,System.Boolean,System.Boolean)">

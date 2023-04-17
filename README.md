@@ -81,6 +81,7 @@ Revit二次开发项目常用公共方法库
 | GetBasementHeight        | 获取地下室的高度               |      |
 | GetNumFromLevelName      | 通过标高命名获取其相关联的楼号 |      |
 | GetBuildingLevels        | 获取建筑的楼号和对应的标高     |      |
+| GetOutdoorTerrace        | 获取室外地坪                   |      |
 
 
 
@@ -194,6 +195,7 @@ foreach(var num in roomDict.Keys)
 | 函数名            | 简介             | 备注 |
 | ----------------- | ---------------- | ---- |
 | GetPipesBySysName | 按系统名过滤管道 |      |
+| IsVerticalPipe    | 判断是否为立管   |      |
 
 
 
@@ -272,3 +274,10 @@ v230408:
 3. 更改了SwitchTo2D，现已支持切换到指定名称的二维视图；增加了SwitchTo3D、CloseCurrentView；删除了SwitchBack；
 4. 增加了GetPipesBySysName，用于通过管道系统简称过滤管道；
 5. 增加了字符串操作StartSubString、SubBetweenString、LastSubEndString 。
+
+v230417:
+
+	1. GetRoomIntersectsElement增加缩放因子scaleFactor；
+	1. 增加立管判断IsVerticalPipe；
+	1. 增加获取室外地坪GetOutdoorTerrace；
+	1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
