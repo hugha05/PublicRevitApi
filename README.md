@@ -82,6 +82,7 @@ Revit二次开发项目常用公共方法库
 | GetNumFromLevelName      | 通过标高命名获取其相关联的楼号 |      |
 | GetBuildingLevels        | 获取建筑的楼号和对应的标高     |      |
 | GetOutdoorTerrace        | 获取室外地坪                   |      |
+| InBuilding               | 判断元素是否在建筑内           |      |
 
 
 
