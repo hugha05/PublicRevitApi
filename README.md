@@ -122,6 +122,7 @@ Revit二次开发项目常用公共方法库
 | GetSmokeExhaustArea     | 计算房间内的有效排烟面积之和 |      |
 | GetSmokeControlArea     | 计算房间内的防烟面积之和     |      |
 | GetRoomNeighbours       | 查找相邻房间                 |      |
+| GetPartitionWalls       | 获取房间内的隔墙             |      |
 
 #### 如何提高获取房间内部元素的速度：
 
@@ -295,3 +296,7 @@ v230417:
 1. 增加立管判断IsVerticalPipe；
 1. 增加获取室外地坪GetOutdoorTerrace；
 1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
+
+v230506:
+
+1. 增加GetPartitionWalls；
