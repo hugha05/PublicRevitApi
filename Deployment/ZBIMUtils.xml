@@ -274,13 +274,16 @@
             若为可开启窗，则返回true
             </returns>
         </member>
-        <member name="M:ZBIMUtils.Utils.GetPipesBySysName(System.Collections.Generic.List{System.String},Autodesk.Revit.DB.Document)">
+        <member name="M:ZBIMUtils.Utils.GetPipesBySysName(System.Collections.Generic.List{System.String},Autodesk.Revit.DB.Document,System.Boolean)">
             <summary>
             按系统名过滤管道。
-            通过typeAbbList传入需要的管道系统简称。
+            通过typeAbbList传入需要的管道系统简称;
+            getAllCategory为false时，仅过滤OST_PipeCurves；
+            getAllCategory为true时，同时过滤出OST_PipeCurves、OST_PipeAccessory、OST_PipeFitting。
             </summary>
             <param name="typeAbbList"></param>
             <param name="doc"></param>
+            <param name="getAllCategory"></param>
             <returns>
             返回包含所有符合条件的管道的列表。
             </returns>

@@ -300,3 +300,7 @@ v230417:
 v230506:
 
 1. 增加GetPartitionWalls；
+
+v230511:
+
+1. 修改GetPipesBySysName的获取规则，支持同时获取OST_PipeCurves、OST_PipeAccessory、OST_PipeFitting三种类型的管道；
