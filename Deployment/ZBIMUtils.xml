@@ -204,6 +204,28 @@
             <param name="ignoreBoundarySetting"></param>
             <returns></returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.IsInstFromRoom(Autodesk.Revit.DB.FamilyInstance,Autodesk.Revit.DB.Architecture.Room)">
+            <summary>
+            判断门窗是否属于某一房间;
+            门窗实例通过inst传入，指定房间通过room传入。
+            </summary>
+            <param name="inst"></param>
+            <param name="room"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.GetWindowOpenableArea(Autodesk.Revit.DB.FamilyInstance,Autodesk.Revit.DB.Document)">
+            <summary>
+            计算可开启窗的开启面积
+            </summary>
+            <param name="window"></param>
+            <param name="doc"></param>
+            <returns>
+            返回可开启面积，单位为m^2；
+            若返回值为-1，则代表传入的窗户不是可开启窗；
+            若返回值为-2，则代表窗户的bbox为null；
+            若返回值为-3，则代表悬窗未标记开启角度。
+            </returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.GetWindowsInRoom(Autodesk.Revit.DB.Architecture.Room,Autodesk.Revit.DB.Document,System.Boolean,System.Collections.Generic.List{Autodesk.Revit.DB.ElementId})">
             <summary>
             获取房间内的所有窗户。

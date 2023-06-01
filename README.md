@@ -101,14 +101,16 @@ Revit二次开发项目常用公共方法库
 
 ### 门窗相关
 
-| 函数名                    | 简介                         | 备注 |
-| ------------------------- | ---------------------------- | ---- |
-| GetWindowsInRoom          | 获取房间内所有的窗户         |      |
-| GetDoorsInRoom            | 获取房间内所有的门           |      |
-| IsRequiredDoorsFireRating | 判断门的防火等级是否符合要求 |      |
-| IsExternalDoor            | 判断门的一侧是否朝向室外     |      |
-| IsExternalWindow          | 判断窗户是否为外窗           |      |
-| IsOpenableWindow          | 判断窗户是否为可开启窗       |      |
+| 函数名                    | 简介                         | 备注                 |
+| ------------------------- | ---------------------------- | -------------------- |
+| GetWindowsInRoom          | 获取房间内所有的窗户         |                      |
+| GetDoorsInRoom            | 获取房间内所有的门           |                      |
+| IsRequiredDoorsFireRating | 判断门的防火等级是否符合要求 |                      |
+| IsExternalDoor            | 判断门的一侧是否朝向室外     |                      |
+| IsExternalWindow          | 判断窗户是否为外窗           |                      |
+| IsOpenableWindow          | 判断窗户是否为可开启窗       |                      |
+| IsInstFromRoom            | 判断门窗是否属于某个房间     | 利用空间几何关系判断 |
+| GetWindowOpenableArea     | 计算窗户的可开启面积         |                      |
 
 
 
@@ -264,23 +266,26 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
-v230403: 
+v230601:
 
-1. 初试版本。
+1. 修复了房间以幕墙为边界墙的情况下，GetWindowsInRoom和GetDoorsInRoom无法获取到窗门的bug；
+2. 考虑到部分门窗即便两侧均有房间，toRoom和fromRoom也有可能为null，本次更新修改了GetWindowsInRoom和GetDoorsInRoom中的门窗与房间从属关系的判别方法，使其在上述情况下也能正常进行判断，新的判别方法封装在IsInstFromRoom中；
+3. 增加了GetWindowOpenableArea，可计算窗户的可开启面积；
 
-v230403_1: 
+v230511:
 
-1. 增加函数注释 (xml需要和.dll需要放在同一目录下)；
+1. 修改GetPipesBySysName的获取规则，支持同时获取OST_PipeCurves、OST_PipeAccessory、OST_PipeFitting三种类型的管道；
 
-2. GetRoomIntersectsElement增加优化项searchRange。
+v230506:
 
-v230403_2: 
+1. 增加GetPartitionWalls；
 
-1. 增加了视图转换SwitchTo2D、SwitchBack。
+v230417:
 
-v230404 (上线gitee):
-
-1. 增加了IsEnclosedBalcony、IsExternalDoor、GetNumFromLevelName、GetBuildingLevels、GetRoomNeighbours、SquareFootToSquarMeter、SquareMeterToSquarFoot、CubicFootToCubicMeter、CubicMeterToCubicFoot。
+1. GetRoomIntersectsElement增加缩放因子scaleFactor；
+1. 增加立管判断IsVerticalPipe；
+1. 增加获取室外地坪GetOutdoorTerrace；
+1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
 
 v230408:
 
@@ -290,17 +295,20 @@ v230408:
 4. 增加了GetPipesBySysName，用于通过管道系统简称过滤管道；
 5. 增加了字符串操作StartSubString、SubBetweenString、LastSubEndString 。
 
-v230417:
+v230404 (上线gitee):
 
-1. GetRoomIntersectsElement增加缩放因子scaleFactor；
-1. 增加立管判断IsVerticalPipe；
-1. 增加获取室外地坪GetOutdoorTerrace；
-1. 修复了查找相邻房间GetRoomNeighbours中处理特殊房间会报错中断的bug。
+1. 增加了IsEnclosedBalcony、IsExternalDoor、GetNumFromLevelName、GetBuildingLevels、GetRoomNeighbours、SquareFootToSquarMeter、SquareMeterToSquarFoot、CubicFootToCubicMeter、CubicMeterToCubicFoot。
 
-v230506:
+v230403: 
 
-1. 增加GetPartitionWalls；
+1. 初试版本。
 
-v230511:
+v230403_2: 
 
-1. 修改GetPipesBySysName的获取规则，支持同时获取OST_PipeCurves、OST_PipeAccessory、OST_PipeFitting三种类型的管道；
+1. 增加了视图转换SwitchTo2D、SwitchBack。
+
+v230403_1: 
+
+1. 增加函数注释 (xml需要和.dll需要放在同一目录下)；
+
+2. GetRoomIntersectsElement增加优化项searchRange。
