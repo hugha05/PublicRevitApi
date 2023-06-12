@@ -242,12 +242,22 @@ Utils.CloseCurrentView(uiDoc);
 
 
 
+### 防火分区相关
+
+| 函数名             | 简介                                             | 备注 |
+| ------------------ | ------------------------------------------------ | ---- |
+| GetFireAreas       | 获取所有的防火分区                               |      |
+| GetFireAreaAtPoint | 获取某点所在的防火分区（与GetFireAreas结合使用） |      |
+
+
+
 ### 其他
 
 | 函数名              | 简介                  | 备注 |
 | ------------------- | --------------------- | ---- |
 | PrintLog            | 打印log文件到指定目录 |      |
 | ScaleBoundingBoxXYZ | 缩放三维边界框        |      |
+| GetOtherOpenings    | 获取除门窗外的洞口    |      |
 
 #### 打印log使用范例：
 
@@ -265,6 +275,11 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 
 ## 更新日志
+
+v230612:
+
+1. 增加了GetOtherOpenings；
+3. 增加了GetFireAreas、GetFireAreaAtPoint；
 
 v230601:
 

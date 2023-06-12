@@ -204,6 +204,19 @@
             <param name="ignoreBoundarySetting"></param>
             <returns></returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.GetRoomBesideInst(Autodesk.Revit.DB.FamilyInstance,Autodesk.Revit.DB.Document)">
+            <summary>
+            替补方法：获取toRoom和fromRoom
+            </summary>
+            <param name="inst"></param>
+            <param name="doc"></param>
+            <returns>
+            当inst的boundingbox为null，
+            或inst的levelID为null时，
+            返回null；
+            正常情况下，返回两侧房间组成的二元组。
+            </returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.IsInstFromRoom(Autodesk.Revit.DB.FamilyInstance,Autodesk.Revit.DB.Architecture.Room)">
             <summary>
             判断门窗是否属于某一房间;
@@ -431,6 +444,31 @@
             </summary>
             <param name="box"></param>
             <param name="scaleFactor"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.GetOtherOpenings(Autodesk.Revit.DB.Architecture.Room,Autodesk.Revit.DB.Document)">
+            <summary>
+            获取除门窗外的其他洞口
+            </summary>
+            <param name="room"></param>
+            <param name="doc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.GetFireAreas(Autodesk.Revit.DB.Document)">
+            <summary>
+            获取所有的防火分区
+            </summary>
+            <param name="doc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ZBIMUtils.Utils.GetFireAreaAtPoint(Autodesk.Revit.DB.XYZ,Autodesk.Revit.DB.Level,System.Collections.Generic.List{Autodesk.Revit.DB.Area},Autodesk.Revit.DB.Document)">
+            <summary>
+            获取某个点所在的防火分区
+            </summary>
+            <param name="point"></param>
+            <param name="level"></param>
+            <param name="fireAreas"></param>
+            <param name="doc"></param>
             <returns></returns>
         </member>
     </members>
