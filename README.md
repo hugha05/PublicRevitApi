@@ -276,6 +276,10 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230613:
+
+1. 修复了建筑高度计算的bug；
+
 v230612:
 
 1. 增加了GetOtherOpenings；
