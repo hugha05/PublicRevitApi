@@ -276,6 +276,11 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230614:
+
+1. 改变了GetFireAreaAtPoint的底层逻辑；
+2. 修复了GetWindowsInRoom无法获取部分幕墙窗户的bug；
+
 v230613:
 
 1. 修复了建筑高度计算的bug；
