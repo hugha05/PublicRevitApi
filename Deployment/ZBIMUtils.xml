@@ -160,7 +160,7 @@
             <param name="room"></param>
             <param name="doc"></param>
             <returns>
-            若有错误，返回值为0
+            若有错误，返回值为0，单位为mm
             </returns>
         </member>
         <member name="M:ZBIMUtils.Utils.GetSmokeExhaustArea(Autodesk.Revit.DB.Architecture.Room,Autodesk.Revit.DB.Document)">

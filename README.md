@@ -276,6 +276,10 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230626:
+
+1. 修复了GetRoomNetHeight的bug；
+
 v230615:
 
 1. 删除了GetBuildingBoundingBoxUV中活动视图切换；
