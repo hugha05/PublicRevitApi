@@ -278,6 +278,10 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 v230626:
 
+1. GetWindowsInRoom、GetDoorsInRoom中增加planB，用通过的toRoom/fromRoom/Room属性查找宿主房间；
+
+v230625:
+
 1. 修复了GetRoomNetHeight的bug；
 
 v230615:
