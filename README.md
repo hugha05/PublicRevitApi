@@ -276,9 +276,13 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230704:
+
+1. 修复了GetRoomNetHeight无法处理高度过高的房间的bug；
+
 v230626:
 
-1. GetWindowsInRoom、GetDoorsInRoom中增加planB，用通过的toRoom/fromRoom/Room属性查找宿主房间；
+1. GetWindowsInRoom、GetDoorsInRoom中增加planB，用于通过的toRoom/fromRoom/Room属性查找宿主房间；
 
 v230625:
 
