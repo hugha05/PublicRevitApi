@@ -454,6 +454,14 @@
             <param name="doc"></param>
             <returns></returns>
         </member>
+        <member name="M:ZBIMUtils.Utils.Get2DWorkView(Autodesk.Revit.DB.Element,Autodesk.Revit.DB.Document)">
+            <summary>
+            查找指定Element参照标高的对应2D视图，并返回
+            </summary>
+            <param name="elem"></param>
+            <param name="doc"></param>
+            <returns></returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.GetFireAreas(Autodesk.Revit.DB.Document)">
             <summary>
             获取所有的防火分区
