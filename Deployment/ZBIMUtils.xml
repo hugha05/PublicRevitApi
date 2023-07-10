@@ -417,6 +417,14 @@
             </summary>
             <param name="uiDoc"></param>
         </member>
+        <member name="M:ZBIMUtils.Utils.Get2DWorkView(Autodesk.Revit.DB.Element,Autodesk.Revit.DB.Document)">
+            <summary>
+            查找指定Element参照标高的对应2D视图，并返回
+            </summary>
+            <param name="elem"></param>
+            <param name="doc"></param>
+            <returns></returns>
+        </member>
         <member name="M:ZBIMUtils.Utils.PrintLog(System.String,System.String,Autodesk.Revit.DB.Document,System.String)">
             <summary>
             将log文件输出至指定目录下。
@@ -451,14 +459,6 @@
             获取除门窗外的其他洞口
             </summary>
             <param name="room"></param>
-            <param name="doc"></param>
-            <returns></returns>
-        </member>
-        <member name="M:ZBIMUtils.Utils.Get2DWorkView(Autodesk.Revit.DB.Element,Autodesk.Revit.DB.Document)">
-            <summary>
-            查找指定Element参照标高的对应2D视图，并返回
-            </summary>
-            <param name="elem"></param>
             <param name="doc"></param>
             <returns></returns>
         </member>

@@ -295,6 +295,11 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230710:
+
+1. 改变IsVerticalPipe中立管的判定方式;
+2. 修复Get2DWorkView中针对部分构件类型无法切换视图的bug;
+
 v230706:
 
 1. 新增Get2DWorkView及其使用范例；
