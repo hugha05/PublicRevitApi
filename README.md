@@ -295,6 +295,10 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230801:
+
+1. 修复GetBuildingLevels无法获取辅楼（如A1、Y1等）标高的bug;
+
 v230710:
 
 1. 改变IsVerticalPipe中立管的判定方式;
