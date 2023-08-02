@@ -295,6 +295,10 @@ Utils.PrintLog(log, "H00xxx", doc);
 
 ## 更新日志
 
+v230802:
+
+1. GetBuildingLevels已支持获取单独大写字母命名的楼号（如L#）;
+
 v230801:
 
 1. 修复GetBuildingLevels无法获取辅楼（如A1、Y1等）标高的bug;
