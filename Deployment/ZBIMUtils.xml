@@ -92,7 +92,7 @@
             <param name="buildingBbox"></param>
             <returns>
             返回值单位为英尺ft。
-            当室外地坪和女儿墙找不到或不唯一、机房屋面和屋面不唯一时，楼高记为-1。
+            当室外地坪和女儿墙找不到或不唯一、机房屋面和屋面不唯一时，楼高记为-1ft。
             </returns>
         </member>
         <member name="M:ZBIMUtils.Utils.GetBasementHeight(Autodesk.Revit.DB.Document)">
